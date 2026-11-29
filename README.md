@@ -55,8 +55,10 @@ magnitude). The pipeline is:
    at least 5 elevated readings over at least 2 days; a drop that
    settles above the pre-change level means a step with overshoot.
    A persistent change is only confirmed if the level jumps abruptly
-   near the departure or ends at least 0.15 dex above the pre-change
-   level, so slow wandering excursions are not certified as steps.
+   near the departure or ends at least 0.10 dex above the pre-change
+   level, so slow wandering excursions are not certified as steps
+   (a slow rise that keeps rising to the end still counts, even if it
+   totals only 0.10–0.14 dex).
 7. **Onset** — the midpoint of the two active readings bracketing the
    first genuinely elevated reading (taken on the full active
    timestamps, glitches included, so a low operating level dropped

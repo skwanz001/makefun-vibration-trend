@@ -422,7 +422,13 @@ def solve_case(t, v):
                 before = Sg[g] if before is None else min(before, Sg[g])
             abrupt = (jump is not None and before is not None
                       and jump - before >= 0.05)
-            if not abrupt and end_level - pre < 0.15:
+            # A slow rise that keeps rising to the end totals only
+            # 0.10-0.14 dex and is neither abrupt nor "large" at 0.15,
+            # so the large-total bar is 0.10 here: a wandering excursion
+            # that merely drifts up and stays is still rejected by the
+            # departure search itself, and the 0.15 bar stays in the
+            # short-span confirmability check below.
+            if not abrupt and end_level - pre < 0.10:
                 dep, dep_trail = _find_departure(tg, Sg, dep + 1)
                 continue
             if post_span < CONFIRM_SPAN_DAYS and post_n < CONFIRM_READINGS:
